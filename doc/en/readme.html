@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<title>Codex Accessibility</title>
+</head>
+<body>
+	<h1>Codex Accessibility</h1>
+	<p>Codex Accessibility is an NVDA add-on for the Codex desktop app on Windows.</p>
+	<p>The add-on is implemented as a safe global plugin. It does not install a Codex app module and does not modify Codex's accessibility tree.</p>
+
+	<h2>Features</h2>
+	<ul>
+		<li>Press NVDA+Alt+C while Codex is focused to open an accessible mirror of the Codex top menus.</li>
+		<li>Press NVDA+Alt+P while Codex is focused to open an accessible project picker with projects on the left and threads on the right.</li>
+		<li>Double-click a project to open that project in Codex.</li>
+		<li>Double-click a thread to open that thread in Codex.</li>
+		<li>Press Enter on a selected project or thread to open it.</li>
+		<li>Press NVDA+Alt+DownArrow or NVDA+Alt+UpArrow to move between Codex transcript messages.</li>
+		<li>Press NVDA+Alt+Space to repeat the current transcript message.</li>
+		<li>Press NVDA+Alt+U to hear the current 5-hour and weekly Codex usage limits.</li>
+		<li>Press NVDA+Alt+D to report transcript/debug information for troubleshooting message separation.</li>
+	</ul>
+
+	<h2>How the Menu Mirror Works</h2>
+	<p>The menu mirror is an NVDA-owned menu containing File, Edit, View, Window, and Help sections. Items with known reliable keyboard shortcuts send those shortcuts to Codex. Items without a known shortcut are disabled.</p>
+
+	<h2>How Transcript Navigation Works</h2>
+	<p>Codex stores local session logs under %USERPROFILE%\.codex\sessions. These JSONL files contain message roles such as user and assistant. The add-on reads the newest session log and speaks each message with a role prefix, such as User message or Assistant message.</p>
+	<p>This is speech-only navigation. It does not move focus inside the Codex webview and it does not create real browse-mode headings.</p>
+
+	<h2>How Usage Limit Reporting Works</h2>
+	<p>The usage limit command calls Codex's app-server API and asks for the current account rate limits. It then speaks a short summary for the 5-hour and weekly windows, including the percent used and reset times when Codex provides them.</p>
+
+	<h2>How the Project Picker Works</h2>
+	<p>The project picker reads Codex's persisted workspace roots from %USERPROFILE%\.codex\.codex-global-state.json and pairs those roots with thread titles from %USERPROFILE%\.codex\session_index.jsonl. It also reads each session's metadata to match threads back to the project folder they belong to.</p>
+	<p>The picker can also use Codex's `codex://` protocol to open projects or threads even if Codex is not currently running.</p>
+	<p>The left list shows projects. The right list updates when you move through projects and shows the threads found in the selected project. The dialog includes buttons to open the selected project or thread, add a project root, and start a new chat in the selected project. When the picker opens, focus moves to the project list and pressing Enter on a selected project or thread opens it.</p>
+
+	<h2>Why There Is No App Module</h2>
+	<p>Earlier experiments tried to inspect and overlay Codex webview objects from an NVDA app module. That approach could break normal interaction with Codex. This version uses only a global plugin so Codex remains usable even if transcript navigation fails.</p>
+
+	<h2>Notes</h2>
+	<ul>
+		<li>All commands only run when Codex is focused.</li>
+		<li>The add-on cannot add real headings to Codex without a Codex-side HTML or ARIA change.</li>
+		<li>The project picker uses Codex's local state files, so it reflects the threads Codex has already recorded on this machine.</li>
+		<li>If Codex changes its local session log format or location, transcript navigation may need an update.</li>
+	</ul>
+</body>
+</html>
